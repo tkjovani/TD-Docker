@@ -1,4 +1,4 @@
-# TD DOCKER — Déploiement progressif de WordPress et MySQL
+# TD DOCKER - Déploiement progressif de WordPress et MySQL
 
 ![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-CMS-21759B?logo=wordpress&logoColor=white)
@@ -97,7 +97,7 @@ TD-Docker/
 
 ---
 
-# NIVEAU 1 — NOVICE
+# NIVEAU 1 - NOVICE
 ## Déploiement de WordPress et MySQL avec Docker CLI
 
 ### 4. Présentation
@@ -121,7 +121,7 @@ docker network ls
 
 Le réseau `wp-net` permet notamment à WordPress de joindre MySQL en utilisant son nom de conteneur.
 
-**Capture 01 – Création du réseau :**
+**Capture 01 - Création du réseau :**
 
 ![Création du réseau Docker](niveau-1-novice/images/01-creation-reseau.png)
 
@@ -140,7 +140,7 @@ docker volume ls
 - `mysql-data` : conserve les données de MySQL.
 - `wp-data` : conserve les fichiers WordPress.
 
-**Capture 02 – Création des volumes :**
+**Capture 02 - Création des volumes :**
 
 ![Création des volumes Docker](niveau-1-novice/images/02-creation-volumes.png)
 
@@ -170,7 +170,7 @@ docker run -d \
 - `-v` : associe un volume persistant.
 - `-e` : définit les variables d'environnement.
 
-**Capture 03 – Lancement de MySQL :**
+**Capture 03 - Lancement de MySQL :**
 
 ![Lancement du conteneur MySQL](niveau-1-novice/images/03-lancement-mysql.png)
 
@@ -201,7 +201,7 @@ Vérification :
 docker ps
 ```
 
-**Capture 04 – Lancement de WordPress :**
+**Capture 04 - Lancement de WordPress :**
 
 ![Lancement du conteneur WordPress](niveau-1-novice/images/04-lancement-wordpress.png)
 
@@ -229,7 +229,7 @@ Titre utilisé :
 
 Cette opération permet de disposer d'un contenu concret pour vérifier ultérieurement la persistance des données.
 
-**Capture 06 – Article créé :**
+**Capture 06 - Article créé :**
 
 ![Article WordPress publié](niveau-1-novice/images/06-article-cree.png)
 
@@ -247,7 +247,7 @@ docker ps -a
 
 Les conteneurs sont arrêtés puis supprimés, mais les volumes `mysql-data` et `wp-data` sont conservés.
 
-**Capture 07 – Suppression des conteneurs :**
+**Capture 07 - Suppression des conteneurs :**
 
 ![Suppression des conteneurs](niveau-1-novice/images/07-suppression-conteneurs.png)
 
@@ -308,7 +308,7 @@ J'ai également pu vérifier concrètement que les données d'une application pe
 
 ---
 
-# NIVEAU 2 — ENGINEER
+# NIVEAU 2 - ENGINEER
 ## Personnalisation, surveillance et gestion des ressources Docker
 
 ### 5. Présentation
@@ -337,7 +337,7 @@ WORDPRESS_DB_PASSWORD=wppass
 
 Ce fichier permet de charger les variables directement lors du lancement des conteneurs avec `--env-file`.
 
-**Capture 01 – Fichier .env :**
+**Capture 01 - Fichier .env :**
 
 ![Configuration du fichier environnement](niveau-2-engineer/images/01-fichier-env.png)
 
@@ -471,7 +471,7 @@ Valeur attendue :
 
 Cette valeur correspond à 512 Mo en octets.
 
-**Capture 05 – WordPress avec Health Check :**
+**Capture 05 - WordPress avec Health Check :**
 
 ![WordPress avec Health Check et limite mémoire](niveau-2-engineer/images/05-lancement-wp-healthcheck.png)
 
@@ -492,7 +492,7 @@ Les deux conteneurs attendus sont :
 - `mysql-db`
 - `wordpress-app`
 
-**Capture 06 – Inspection du réseau :**
+**Capture 06 - Inspection du réseau :**
 
 ![Inspection du réseau Docker](niveau-2-engineer/images/06-network-inspect.png)
 
@@ -504,7 +504,7 @@ J'ai notamment appris à utiliser un fichier `.env`, créer un Dockerfile, inté
 
 ---
 
-# NIVEAU 3 — ARCHITECT
+# NIVEAU 3 - ARCHITECT
 ## Orchestration de l'infrastructure avec Docker Compose
 
 ### 6. Présentation
@@ -617,7 +617,7 @@ networks:
 - Les volumes assurent la persistance des données.
 - WordPress dispose d'un Health Check et d'une limite mémoire de 512 Mo.
 
-**Capture 01 – Fichier Docker Compose :**
+**Capture 01 - Fichier Docker Compose :**
 
 ![Configuration Docker Compose](niveau-3-architect/images/01-docker-compose-yml.png)
 
@@ -651,7 +651,7 @@ Les ports attendus sont :
 | WordPress | 3000 |
 | phpMyAdmin | 8081 |
 
-**Capture 02 – Déploiement de la stack :**
+**Capture 02 - Déploiement de la stack :**
 
 ![Déploiement Docker Compose](niveau-3-architect/images/02-compose-up.png)
 
@@ -673,7 +673,7 @@ Informations de connexion :
 
 phpMyAdmin permet de consulter et d'administrer les bases de données depuis une interface web.
 
-**Capture 03 – Interface phpMyAdmin :**
+**Capture 03 - Interface phpMyAdmin :**
 
 ![Interface phpMyAdmin](niveau-3-architect/images/03-phpmyadmin.png)
 
@@ -699,7 +699,7 @@ Cette commande arrête et supprime les conteneurs ainsi que le réseau créé pa
 
 Les volumes nommés `mysql_data` et `wp_data` sont conservés par défaut.
 
-**Capture 04 – Arrêt de la stack :**
+**Capture 04 - Arrêt de la stack :**
 
 ![Arrêt de l'infrastructure Docker Compose](niveau-3-architect/images/04-compose-down.png)
 
@@ -786,7 +786,7 @@ Ce TP m'a permis de mieux comprendre les principes de conteneurisation, de persi
 
 Toutes les captures d'écran du projet sont organisées dans les dossiers `images/` de chaque niveau.
 
-### Niveau 1 – Novice
+### Niveau 1 - Novice
 
 | N° | Capture | Description |
 |---|---|---|
@@ -804,7 +804,7 @@ Captures complémentaires :
 - [Vérification de la suppression des conteneurs](niveau-1-novice/images/verification-07-suppression-conteneurs.png)
 - [Vérification complémentaire de la persistance](niveau-1-novice/images/verification-08-persistance-verifiee.png)
 
-### Niveau 2 – Engineer
+### Niveau 2 - Engineer
 
 | N° | Capture | Description |
 |---|---|---|
@@ -815,7 +815,7 @@ Captures complémentaires :
 | 05 | [05-lancement-wp-healthcheck.png](niveau-2-engineer/images/05-lancement-wp-healthcheck.png) | WordPress avec Health Check |
 | 06 | [06-network-inspect.png](niveau-2-engineer/images/06-network-inspect.png) | Inspection du réseau Docker |
 
-### Niveau 3 – Architect
+### Niveau 3 - Architect
 
 | N° | Capture | Description |
 |---|---|---|
@@ -826,10 +826,10 @@ Captures complémentaires :
 
 ---
 
-**FIN DU PROJET – TD DOCKER**
+**FIN DU PROJET - TD DOCKER**
 
 =======
-# TD DOCKER — Déploiement progressif de WordPress et MySQL
+# TD DOCKER - Déploiement progressif de WordPress et MySQL
 
 ![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-CMS-21759B?logo=wordpress&logoColor=white)
@@ -871,11 +871,11 @@ Le TP est divisé en trois parties complémentaires.
 
 ### Progression du projet
 
-**Niveau 1 – Novice :** apprentissage des commandes Docker et déploiement manuel des conteneurs.
+**Niveau 1 - Novice :** apprentissage des commandes Docker et déploiement manuel des conteneurs.
 
-**Niveau 2 – Engineer :** amélioration de la configuration, personnalisation des images et gestion des ressources.
+**Niveau 2 - Engineer :** amélioration de la configuration, personnalisation des images et gestion des ressources.
 
-**Niveau 3 – Architect :** centralisation et orchestration de toute l'infrastructure avec Docker Compose.
+**Niveau 3 - Architect :** centralisation et orchestration de toute l'infrastructure avec Docker Compose.
 
 ---
 
@@ -928,7 +928,7 @@ TD-Docker/
 
 ---
 
-# NIVEAU 1 — NOVICE
+# NIVEAU 1 - NOVICE
 ## Déploiement de WordPress et MySQL avec Docker CLI
 
 ### 4. Présentation
@@ -952,7 +952,7 @@ docker network ls
 
 Le réseau `wp-net` permet notamment à WordPress de joindre MySQL en utilisant son nom de conteneur.
 
-**Capture 01 – Création du réseau :**
+**Capture 01 - Création du réseau :**
 
 ![Création du réseau Docker](niveau-1-novice/images/01-creation-reseau.png)
 
@@ -971,7 +971,7 @@ docker volume ls
 - `mysql-data` : conserve les données de MySQL.
 - `wp-data` : conserve les fichiers WordPress.
 
-**Capture 02 – Création des volumes :**
+**Capture 02 - Création des volumes :**
 
 ![Création des volumes Docker](niveau-1-novice/images/02-creation-volumes.png)
 
@@ -1001,7 +1001,7 @@ docker run -d \
 - `-v` : associe un volume persistant.
 - `-e` : définit les variables d'environnement.
 
-**Capture 03 – Lancement de MySQL :**
+**Capture 03 - Lancement de MySQL :**
 
 ![Lancement du conteneur MySQL](niveau-1-novice/images/03-lancement-mysql.png)
 
@@ -1032,7 +1032,7 @@ Vérification :
 docker ps
 ```
 
-**Capture 04 – Lancement de WordPress :**
+**Capture 04 - Lancement de WordPress :**
 
 ![Lancement du conteneur WordPress](niveau-1-novice/images/04-lancement-wordpress.png)
 
@@ -1046,7 +1046,7 @@ http://localhost:3000
 
 L'assistant d'installation permet de sélectionner la langue, de configurer le site et de créer le compte administrateur.
 
-**Capture 05 – WordPress installé :**
+**Capture 05 - WordPress installé :**
 
 ![Installation de WordPress](niveau-1-novice/images/05-wordpress-installe.png)
 
@@ -1060,7 +1060,7 @@ Titre utilisé :
 
 Cette opération permet de disposer d'un contenu concret pour vérifier ultérieurement la persistance des données.
 
-**Capture 06 – Article créé :**
+**Capture 06 - Article créé :**
 
 ![Article WordPress publié](niveau-1-novice/images/06-article-cree.png)
 
@@ -1078,7 +1078,7 @@ docker ps -a
 
 Les conteneurs sont arrêtés puis supprimés, mais les volumes `mysql-data` et `wp-data` sont conservés.
 
-**Capture 07 – Suppression des conteneurs :**
+**Capture 07 - Suppression des conteneurs :**
 
 ![Suppression des conteneurs](niveau-1-novice/images/07-suppression-conteneurs.png)
 
@@ -1123,7 +1123,7 @@ Après le redémarrage, l'accès à `http://localhost:3000` permet de constater 
 
 **Résultat :** la persistance des données est vérifiée grâce aux volumes Docker.
 
-**Capture 08 – Persistance vérifiée :**
+**Capture 08 - Persistance vérifiée :**
 
 ![Vérification de la persistance WordPress](niveau-1-novice/images/08-persistance-verifiee.png)
 
@@ -1139,7 +1139,7 @@ J'ai également pu vérifier concrètement que les données d'une application pe
 
 ---
 
-# NIVEAU 2 — ENGINEER
+# NIVEAU 2 - ENGINEER
 ## Personnalisation, surveillance et gestion des ressources Docker
 
 ### 5. Présentation
@@ -1168,7 +1168,7 @@ WORDPRESS_DB_PASSWORD=wppass
 
 Ce fichier permet de charger les variables directement lors du lancement des conteneurs avec `--env-file`.
 
-**Capture 01 – Fichier .env :**
+**Capture 01 - Fichier .env :**
 
 ![Configuration du fichier environnement](niveau-2-engineer/images/01-fichier-env.png)
 
@@ -1199,7 +1199,7 @@ Principaux paramètres :
 | `--start-period=15s` | Période initiale de démarrage |
 | `--retries=3` | Nombre d'échecs avant unhealthy |
 
-**Capture 02 – Dockerfile :**
+**Capture 02 - Dockerfile :**
 
 ![Dockerfile avec Health Check](niveau-2-engineer/images/02-dockerfile.png)
 
@@ -1221,7 +1221,7 @@ docker images
 
 L'image `wordpress-custom:1.0` doit apparaître dans la liste.
 
-**Capture 03 – Construction de l'image :**
+**Capture 03 - Construction de l'image :**
 
 ![Construction de l'image personnalisée](niveau-2-engineer/images/03-build-image.png)
 
@@ -1248,7 +1248,7 @@ docker run -d \
 
 La politique `unless-stopped` permet le redémarrage automatique du conteneur, sauf s'il a été arrêté volontairement.
 
-**Capture 04 – Lancement de MySQL avec .env :**
+**Capture 04 - Lancement de MySQL avec .env :**
 
 ![Lancement de MySQL avec fichier environnement](niveau-2-engineer/images/04-lancement-mysql-env.png)
 
@@ -1302,7 +1302,7 @@ Valeur attendue :
 
 Cette valeur correspond à 512 Mo en octets.
 
-**Capture 05 – WordPress avec Health Check :**
+**Capture 05 - WordPress avec Health Check :**
 
 ![WordPress avec Health Check et limite mémoire](niveau-2-engineer/images/05-lancement-wp-healthcheck.png)
 
@@ -1323,7 +1323,7 @@ Les deux conteneurs attendus sont :
 - `mysql-db`
 - `wordpress-app`
 
-**Capture 06 – Inspection du réseau :**
+**Capture 06 - Inspection du réseau :**
 
 ![Inspection du réseau Docker](niveau-2-engineer/images/06-network-inspect.png)
 
@@ -1335,7 +1335,7 @@ J'ai notamment appris à utiliser un fichier `.env`, créer un Dockerfile, inté
 
 ---
 
-# NIVEAU 3 — ARCHITECT
+# NIVEAU 3 - ARCHITECT
 ## Orchestration de l'infrastructure avec Docker Compose
 
 ### 6. Présentation
@@ -1448,7 +1448,7 @@ networks:
 - Les volumes assurent la persistance des données.
 - WordPress dispose d'un Health Check et d'une limite mémoire de 512 Mo.
 
-**Capture 01 – Fichier Docker Compose :**
+**Capture 01 - Fichier Docker Compose :**
 
 ![Configuration Docker Compose](niveau-3-architect/images/01-docker-compose-yml.png)
 
@@ -1482,7 +1482,7 @@ Les ports attendus sont :
 | WordPress | 3000 |
 | phpMyAdmin | 8081 |
 
-**Capture 02 – Déploiement de la stack :**
+**Capture 02 - Déploiement de la stack :**
 
 ![Déploiement Docker Compose](niveau-3-architect/images/02-compose-up.png)
 
@@ -1504,7 +1504,7 @@ Informations de connexion :
 
 phpMyAdmin permet de consulter et d'administrer les bases de données depuis une interface web.
 
-**Capture 03 – Interface phpMyAdmin :**
+**Capture 03 - Interface phpMyAdmin :**
 
 ![Interface phpMyAdmin](niveau-3-architect/images/03-phpmyadmin.png)
 
@@ -1530,7 +1530,7 @@ Cette commande arrête et supprime les conteneurs ainsi que le réseau créé pa
 
 Les volumes nommés `mysql_data` et `wp_data` sont conservés par défaut.
 
-**Capture 04 – Arrêt de la stack :**
+**Capture 04 - Arrêt de la stack :**
 
 ![Arrêt de l'infrastructure Docker Compose](niveau-3-architect/images/04-compose-down.png)
 
@@ -1617,7 +1617,7 @@ Ce TP m'a permis de mieux comprendre les principes de conteneurisation, de persi
 
 Toutes les captures d'écran du projet sont organisées dans les dossiers `images/` de chaque niveau.
 
-### Niveau 1 – Novice
+### Niveau 1 - Novice
 
 | N° | Capture | Description |
 |---|---|---|
@@ -1635,7 +1635,7 @@ Captures complémentaires :
 - [Vérification de la suppression des conteneurs](niveau-1-novice/images/verification-07-suppression-conteneurs.png)
 - [Vérification complémentaire de la persistance](niveau-1-novice/images/verification-08-persistance-verifiee.png)
 
-### Niveau 2 – Engineer
+### Niveau 2 - Engineer
 
 | N° | Capture | Description |
 |---|---|---|
@@ -1646,7 +1646,7 @@ Captures complémentaires :
 | 05 | [05-lancement-wp-healthcheck.png](niveau-2-engineer/images/05-lancement-wp-healthcheck.png) | WordPress avec Health Check |
 | 06 | [06-network-inspect.png](niveau-2-engineer/images/06-network-inspect.png) | Inspection du réseau Docker |
 
-### Niveau 3 – Architect
+### Niveau 3 - Architect
 
 | N° | Capture | Description |
 |---|---|---|
