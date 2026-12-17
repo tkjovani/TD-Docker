@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # TD DOCKER — Déploiement progressif de WordPress et MySQL
 
 ![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)
@@ -1659,5 +1658,3 @@ Captures complémentaires :
 ---
 
 **FIN DU PROJET – TD DOCKER**
-
->>>>>>> 0ac638164ac8cd7487293398ad6ba6c3a8168574
